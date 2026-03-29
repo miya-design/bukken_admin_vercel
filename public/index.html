@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>市区町村別 中古戸建ビュー</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel top-summary">
+        <div class="panel-head">
+          <h2>最新物件</h2>
+          <a id="appsheetLink" href="https://www.appsheet.com/" target="_blank" rel="noreferrer">AppSheet を開く</a>
+        </div>
+        <div id="topMap"></div>
+        <div class="swipe-wrap">
+          <button id="prevCard" class="swipe-nav" type="button" aria-label="前へ">‹</button>
+          <div id="topProperty"></div>
+          <button id="nextCard" class="swipe-nav" type="button" aria-label="次へ">›</button>
+        </div>
+        <div id="swipeMeta" class="subtle"></div>
+        <div id="swipeIndicators" class="swipe-indicators"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>最新5件</h2>
+        </div>
+        <div id="latestTable"></div>
+      </section>
+
+      <section class="panel" id="municipalityPanel">
+        <div class="panel-head">
+          <h2 id="municipalityTitle">市町村分析</h2>
+        <div id="municipalityMeta" class="subtle"></div>
+        </div>
+        <div id="municipalityMapLinks" class="subtle"></div>
+        <div class="detail-grid">
+          <div class="chart-wrap">
+            <div class="panel-head">
+              <h3>分析プロット</h3>
+              <div class="controls">
+                <label>
+                  表示
+                  <select id="plotModeSelect">
+                    <option value="m2">建物㎡単価</option>
+                    <option value="price">価格 × 土地面積</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <svg id="municipalityScatter" viewBox="0 0 960 360" role="img" aria-label="市町村㎡単価グラフ"></svg>
+            <div id="plotDetail" class="subtle"></div>
+          </div>
+          <div class="chart-wrap">
+            <h3>位置図</h3>
+            <div id="municipalityMap"></div>
+          </div>
+        </div>
+        <div id="municipalityList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>受信日順リスト</h2>
+          <div class="controls">
+            <label>
+              県
+              <select id="prefectureSelect">
+                <option value="">すべて</option>
+              </select>
+            </label>
+            <label>
+              市区町村
+              <select id="municipalitySelect">
+                <option value="">すべて</option>
+              </select>
+            </label>
+            <label>
+              市区町村内順位
+              <select id="rankSortSelect">
+                <option value="none">そのまま</option>
+                <option value="asc">昇順</option>
+                <option value="desc">降順</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="listSummary" class="subtle"></div>
+        <div id="listTable"></div>
+      </section>
+    </main>
+
+    <script src="./app_data.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>
